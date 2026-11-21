@@ -1,16 +1,227 @@
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Vazirmatn', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0d1117;
+  color: #c9d1d9;
+  line-height: 1.6;
 }
 
-#root {
-  max-width: 1280px;
+.learning-container {
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 24px;
+}
+
+.header {
   text-align: center;
+  padding: 32px 16px;
+  background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+  border-radius: 16px;
+  border: 1px solid #30363d;
+  margin-bottom: 24px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #238636;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #58a6ff;
+  margin-bottom: 12px;
+}
+
+.header p {
+  color: #8b949e;
+  font-size: 15px;
+}
+
+.header code {
+  background-color: #21262d;
+  color: #79c0ff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 20px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+
+.sidebar h3 {
+  font-size: 16px;
+  color: #f0f6fc;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #21262d;
+}
+
+.module-group {
+  margin-bottom: 18px;
+}
+
+.module-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #58a6ff;
+  margin-bottom: 8px;
+}
+
+.module-number {
+  background-color: #1f6feb;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.topics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 12px;
+}
+
+.topic-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: #8b949e;
+  text-align: right;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.topic-btn:hover {
+  background-color: #21262d;
+  color: #c9d1d9;
+}
+
+.topic-btn.active {
+  background-color: #1f6feb22;
+  border-color: #1f6feb;
+  color: #58a6ff;
+  font-weight: 600;
+}
+
+.content-area {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.file-tag {
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 16px;
+}
+
+.file-tag code {
+  color: #e3b341;
+  direction: ltr;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.content-card h2 {
+  font-size: 22px;
+  color: #f0f6fc;
+  margin-bottom: 12px;
+}
+
+.content-card .description {
+  font-size: 15px;
+  color: #8b949e;
+  margin-bottom: 24px;
+}
+
+.keypoints-box {
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.keypoints-box h4 {
+  color: #3fb950;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.keypoints-box ul {
+  padding-right: 20px;
+}
+
+.keypoints-box li {
+  font-size: 14px;
+  color: #c9d1d9;
+  margin-bottom: 6px;
+}
+
+.code-box {
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.code-header {
+  background-color: #161b22;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: #8b949e;
+  border-bottom: 1px solid #30363d;
+}
+
+.code-box pre {
+  padding: 16px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #79c0ff;
 }
